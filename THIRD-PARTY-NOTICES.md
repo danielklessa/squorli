@@ -18,12 +18,13 @@ files, in `node_modules` of the container image.
 | @capacitor/ios (mobile app only) | 8.6.0 | MIT | https://capacitorjs.com |
 | @capacitor/keyboard (mobile app only) | 8.0.6 | MIT | https://github.com/ionic-team/capacitor-keyboard |
 | @livekit/mutex | 1.1.1 | Apache-2.0 | https://github.com/livekit/ts-mutex |
-| @livekit/protocol | 1.52.1 | Apache-2.0 | https://github.com/livekit/protocol |
-| @livekit/track-processors | 0.8.2 | Apache-2.0 | https://github.com/livekit/track-processors-js |
+| @livekit/protocol | 1.53.0 | Apache-2.0 | https://github.com/livekit/protocol |
+| @livekit/track-processors | 0.8.3 | Apache-2.0 | https://github.com/livekit/track-processors-js |
 | @mediapipe/tasks-vision | 0.10.14 | Apache-2.0 | http://mediapipe.dev |
 | @noble/curves | 2.4.0 | MIT | https://paulmillr.com/noble/ |
 | @noble/ed25519 | 3.2.0 | MIT | https://paulmillr.com/noble/ |
 | @noble/hashes | 2.4.0 | MIT | https://paulmillr.com/noble/ |
+| @types/sdp-transform | 2.15.0 | MIT | https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/sdp-transform |
 | argparse (desktop app only) | 2.0.1 | Python-2.0 | https://github.com/nodeca/argparse |
 | builder-util-runtime (desktop app only) | 9.7.0 | MIT | https://github.com/electron-userland/electron-builder |
 | debug (desktop app only) | 4.4.3 | MIT | https://github.com/debug-js/debug |
@@ -32,16 +33,16 @@ files, in `node_modules` of the container image.
 | events | 3.3.0 | MIT | https://github.com/Gozala/events |
 | fs-extra (desktop app only) | 10.1.0 | MIT | https://github.com/jprichardson/node-fs-extra |
 | graceful-fs (desktop app only) | 4.2.11 | ISC | https://github.com/isaacs/node-graceful-fs |
-| hash-wasm | 4.12.0 | MIT | https://github.com/Daninet/hash-wasm#readme |
+| hash-wasm | 4.13.0 | MIT | https://github.com/Daninet/hash-wasm#readme |
 | jose | 6.2.14 | MIT | https://github.com/panva/jose |
 | js-yaml (desktop app only) | 4.3.2 | MIT | https://github.com/nodeca/js-yaml |
 | jsonfile (desktop app only) | 6.2.1 | MIT | https://github.com/jprichardson/node-jsonfile |
 | lazy-val (desktop app only) | 1.0.5 | MIT | https://github.com/develar/lazy-val |
-| livekit-client | 2.23.0 | Apache-2.0 | https://github.com/livekit/client-sdk-js |
+| livekit-client | 2.25.0 | Apache-2.0 | https://github.com/livekit/client-sdk-js |
 | lodash.escaperegexp (desktop app only) | 4.1.2 | MIT | https://lodash.com/ |
 | lodash.isequal (desktop app only) | 4.5.0 | MIT | https://lodash.com/ |
 | loglevel | 1.9.2 | MIT | https://github.com/pimterry/loglevel |
-| lucide-static (Icon font, only the icons in use) | 1.65.0 | ISC | https://lucide.dev |
+| lucide-static (Icon font, only the icons in use) | 1.80.0 | ISC | https://lucide.dev |
 | machina | 7.0.1 | MIT | https://machina-js.org/ |
 | MediaPipe Selfie Segmenter (model) (Camera background blur, delivered by this server) | float16, 2023-05-07 | Apache-2.0 | https://ai.google.dev/edge/mediapipe/solutions/vision/image_segmenter |
 | ms (desktop app only) | 2.1.3 | MIT | https://github.com/vercel/ms |
@@ -344,7 +345,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## License text 4
 
-Applies to: @livekit/mutex 1.1.1, @livekit/track-processors 0.8.2, livekit-client 2.23.0
+Applies to: @livekit/mutex 1.1.1, @livekit/track-processors 0.8.3, livekit-client 2.25.0
 
 ```text
 Apache License
@@ -525,7 +526,7 @@ Apache License
 
 ## License text 5
 
-Applies to: @livekit/protocol 1.52.1
+Applies to: @livekit/protocol 1.53.0
 
 ```text
 Apache License
@@ -789,6 +790,34 @@ THE SOFTWARE.
 
 ## License text 8
 
+Applies to: @types/sdp-transform 2.15.0
+
+```text
+MIT License
+
+    Copyright (c) Microsoft Corporation.
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE
+```
+
+## License text 9
+
 Applies to: argparse 2.0.1
 
 ```text
@@ -1048,7 +1077,7 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT
 OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-## License text 9
+## License text 10
 
 Applies to: builder-util-runtime 9.7.0, electron-updater 6.8.11
 
@@ -1076,7 +1105,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## License text 10
+## License text 11
 
 Applies to: debug 4.4.3
 
@@ -1102,7 +1131,7 @@ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN 
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-## License text 11
+## License text 12
 
 Applies to: emojibase-data 17.0.0
 
@@ -1130,7 +1159,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## License text 12
+## License text 13
 
 Applies to: events 3.3.0
 
@@ -1159,7 +1188,7 @@ OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
 USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-## License text 13
+## License text 14
 
 Applies to: fs-extra 10.1.0
 
@@ -1181,7 +1210,7 @@ OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHE
  ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-## License text 14
+## License text 15
 
 Applies to: graceful-fs 4.2.11
 
@@ -1203,9 +1232,9 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
 IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-## License text 15
+## License text 16
 
-Applies to: hash-wasm 4.12.0
+Applies to: hash-wasm 4.13.0
 
 ```text
 MIT License
@@ -1248,7 +1277,7 @@ Special thank you to the authors of original C algorithms:
 - Yann Collet
 ```
 
-## License text 16
+## License text 17
 
 Applies to: jose 6.2.14
 
@@ -1276,7 +1305,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## License text 17
+## License text 18
 
 Applies to: js-yaml 4.3.2
 
@@ -1304,7 +1333,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-## License text 18
+## License text 19
 
 Applies to: jsonfile 6.2.1
 
@@ -1326,7 +1355,7 @@ OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHE
  ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-## License text 19
+## License text 20
 
 Applies to: lodash.escaperegexp 4.1.2
 
@@ -1380,7 +1409,7 @@ licenses; we recommend you read them, as their terms may differ from the
 terms above.
 ```
 
-## License text 20
+## License text 21
 
 Applies to: lodash.isequal 4.5.0
 
@@ -1434,7 +1463,7 @@ licenses; we recommend you read them, as their terms may differ from the
 terms above.
 ```
 
-## License text 21
+## License text 22
 
 Applies to: loglevel 1.9.2
 
@@ -1463,9 +1492,9 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-## License text 22
+## License text 23
 
-Applies to: lucide-static 1.65.0
+Applies to: lucide-static 1.80.0
 
 ```text
 ISC License
@@ -1513,7 +1542,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## License text 23
+## License text 24
 
 Applies to: machina 7.0.1
 
@@ -1589,7 +1618,7 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-## License text 24
+## License text 25
 
 Applies to: ms 2.1.3
 
@@ -1617,7 +1646,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## License text 25
+## License text 26
 
 Applies to: react 19.3.1, react-dom 19.3.1, scheduler 0.28.0
 
@@ -1645,7 +1674,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## License text 26
+## License text 27
 
 Applies to: rxjs 7.8.2
 
@@ -1853,7 +1882,7 @@ Apache License
  limitations under the License.
 ```
 
-## License text 27
+## License text 28
 
 Applies to: sax 1.6.1
 
@@ -1915,7 +1944,7 @@ will be liable to anyone for any damages related to this
 software or this license, under any kind of legal claim.***
 ```
 
-## License text 28
+## License text 29
 
 Applies to: sdp 3.2.2
 
@@ -1941,7 +1970,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## License text 29
+## License text 30
 
 Applies to: sdp-transform 2.15.0
 
@@ -1970,7 +1999,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-## License text 30
+## License text 31
 
 Applies to: semver 7.7.4
 
@@ -1992,7 +2021,7 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
 IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-## License text 31
+## License text 32
 
 Applies to: tiny-typed-emitter 2.1.0
 
@@ -2020,7 +2049,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## License text 32
+## License text 33
 
 Applies to: tslib 2.9.1, tslib 2.8.1
 
@@ -2039,7 +2068,7 @@ OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.
 ```
 
-## License text 33
+## License text 34
 
 Applies to: typed-emitter 2.1.0
 
@@ -2067,7 +2096,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-## License text 34
+## License text 35
 
 Applies to: universalify 2.0.1
 
@@ -2094,7 +2123,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-## License text 35
+## License text 36
 
 Applies to: webrtc-adapter 9.0.6
 
@@ -2131,7 +2160,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-## License text 36
+## License text 37
 
 Applies to: zod 4.6.7
 
@@ -2159,7 +2188,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## License text 37
+## License text 38
 
 Applies to: Noto Color Emoji v47
 
