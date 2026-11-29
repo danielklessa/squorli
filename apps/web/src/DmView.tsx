@@ -59,6 +59,13 @@ export function DmView({ friend, thread, myKey, store, avatarUrl, myAvatarUrl, r
     return () => ro.disconnect();
   }, []);
 
+  // A picture that arrives after the list was put at the bottom (a plugin's card, an attachment, a preview) makes the list
+  // taller without a new message: follow it, or the channel opens somewhere above its newest message.
+  function onContentLoad() {
+    const el = listRef.current;
+    if (el && stickToBottom.current) el.scrollTop = el.scrollHeight;
+  }
+
   function onScroll() {
     const el = listRef.current;
     if (!el) return;
@@ -99,7 +106,7 @@ export function DmView({ friend, thread, myKey, store, avatarUrl, myAvatarUrl, r
         <button className="icon" title={t("dm.clearTitle")} onClick={() => { void askConfirm({ title: t("dm.clearConfirmTitle", { name }), text: t("dm.clearConfirmText"), confirmLabel: t("common.delete"), danger: true }).then((ok) => { if (ok) store.clearDm(friend.publicKey); }); }}><Icon name="trash-2" /></button>
       </header>
 
-      <div className="messages" ref={listRef} onScroll={onScroll}>
+      <div className="messages" ref={listRef} onScroll={onScroll} onLoadCapture={onContentLoad}>
         {thread.loading && <p className="muted center">{t("common.loading")}</p>}
         {thread.loaded && !thread.hasMore && <p className="muted center"><Icon name="lock" /> {t("dm.e2e", { name })}</p>}
         {list.map((m, i) => {

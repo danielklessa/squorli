@@ -153,7 +153,7 @@ export function VoiceStage({ client, voice, channel, members, myPermissions, api
   // The same source while the user has the radio turned off: nothing plays and nothing is loaded, so a tile tells them that
   // a video runs (user's wish). It is no video: it never takes the focus by itself and does not count for "video only".
   else if (playerOff && channel.radio) items.push({ key: "player:off", participant: null, tile: null, kind: "playerOff", off: false });
-  // The own share's tile stays while the shared window is in front of the user; it then shows black and a notice instead of the picture (`ownShareIdle`, Tile).
+  // The own share's tile stays while the shared window is in front of the user; it then shows black and a notice instead of the picture (`ownShareIdle`, Tile). Only the screen tile: the own camera stays visible.
   for (const t of voice.tiles.filter((t) => t.source === "screen")) {
     const participant = participants.find((p) => p.identity === t.identity);
     if (participant) items.push({ key: t.id, participant, tile: t, kind: "screen", off: false });
@@ -355,7 +355,7 @@ export function VoiceStage({ client, voice, channel, members, myPermissions, api
       pin={{ pinned: pinned === i.key, toggle: () => (big ? togglePin(i.key) : focusOn(i.key)) }} />;
 
   const tileOf = (i: Extract<Item, { participant: StageParticipant }>, big: boolean, pinnedTile: boolean, onClick: () => void, attrs?: HTMLAttributes<HTMLDivElement>, drop?: DropMark) =>
-    <Tile key={i.key} item={i} client={client} viewers={myViewers} idle={ownShareIdle && !!i.tile?.isLocal} onPopout={onPopout} poppedIds={poppedIds} onRestore={onRestore} onMenu={openMenu} big={big} pinned={pinnedTile} onClick={onClick}
+    <Tile key={i.key} item={i} client={client} viewers={myViewers} idle={ownShareIdle && !!i.tile?.isLocal && i.tile.source === "screen"} onPopout={onPopout} poppedIds={poppedIds} onRestore={onRestore} onMenu={openMenu} big={big} pinned={pinnedTile} onClick={onClick}
       {...(attrs ? { attrs } : {})} drop={drop ?? null} fullscreen={fullscreenKey === i.key} onFullscreen={() => (fullscreenKey === i.key ? exitFullscreen() : enterFullscreen(i.key))} switchTargets={targetsFor(i.key)} onSwitch={switchFullscreen} />;
 
   return (

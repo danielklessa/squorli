@@ -1,5 +1,9 @@
 # Verified state
 
+- **The own camera stays visible while the shared window is in front (29 November 2026, docs/features/voice-video.md last section; NOT released):** typecheck of all packages; web tests 662; root build (apps/server/public refreshed). Not checked: the desktop app with a real share and camera at once (the change is one condition on the stage tile, the pop-out already had it).
+
+- **A channel with pictures opens at its newest message (22 November 2026, docs/features/plugins.md last section; NOT released):** typecheck of all packages; tests of all packages; root build (apps/server/public refreshed). Not checked: the running client in a channel of the game news plugin (the user's test); no harness was run for this change.
+
 - **Server 0.15.2 and desktop app 0.17.3 (21 November 2026, `docs/MILESTONE-LOG.md`):** the fix of the entry below is all this release carries. After the versions were set: typecheck of all packages, tests, root build (the server's package.json is read at start, so the login's version line follows it). Release notes `apps/server/release-notes/0.15.2.md`, `apps/desktop/release-notes/0.17.3.md`. No migration, no new variable.
 
 - **The volume control usable in fullscreen (21 November 2026, docs/features/voice-video.md section of 20 November; NOT released):** typecheck of all packages; web tests 662; root build (apps/server/public refreshed). Headless Chrome hit test on a static page with the real stylesheet and class names: elementFromPoint at the slider's centre inside a fullscreen tile with the switch strip present returns the slider now (z-index 5 over the strip's 4); with the old stylesheet it returned the strip's hover zone. Not checked: the running client with a real share in fullscreen (the user's test).

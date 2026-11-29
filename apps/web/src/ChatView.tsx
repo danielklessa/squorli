@@ -159,6 +159,13 @@ export function ChatView({ channel, messages, members, myUserId, myPermissions, 
     return () => ro.disconnect();
   }, []);
 
+  // A picture that arrives after the list was put at the bottom (a plugin's card, an attachment, a preview) makes the list
+  // taller without a new message: follow it, or the channel opens somewhere above its newest message.
+  function onContentLoad() {
+    const el = listRef.current;
+    if (el && stickToBottom.current) el.scrollTop = el.scrollHeight;
+  }
+
   function onScroll() {
     const el = listRef.current;
     if (!el) return;
@@ -265,7 +272,7 @@ export function ChatView({ channel, messages, members, myUserId, myPermissions, 
       </header>
 
       <MentionContext.Provider value={mentionCtx}>
-      <div className="messages" ref={listRef} onScroll={onScroll}>
+      <div className="messages" ref={listRef} onScroll={onScroll} onLoadCapture={onContentLoad}>
         {messages.loading && <p className="muted center">{t("common.loading")}</p>}
         {messages.loaded && !messages.hasMore && <p className="muted center">{t("chat.beginning", { name: channel.name })}</p>}
         {messages.list.map((m, i) => {

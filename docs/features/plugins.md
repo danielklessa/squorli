@@ -290,3 +290,12 @@ Code: `MessageCard`, `MessagePlugin.card` and the `PLUGIN_CARD_*` limits in `pac
 - **The signed 1.1.0 does not exist yet**, so nobody can install the version with cards from the catalogue: the catalogue still lists 1.0.0, which needs no newer server but posts plain text.
 - The sweep's new query against a database with cards (read, not run), a card's pictures under a full storage quota, many cards a minute.
 - A user's dev server that had the plugin installed from the server's own files: it stays installed, which was read in the code and not watched.
+
+## A channel of cards opens at its newest message (22 November 2026)
+
+User's report: "die Kanäle in die das Spiele News Plugin schreibt scrollen nicht auf die zuletzt angescrollte stelle". Read as (Claude's reading, not confirmed): such a channel does not open at its newest message.
+
+- **Cause:** `ChatView.tsx` puts the list at the bottom when the channel is shown and when messages arrive, and its `ResizeObserver` watches the list's own box only. A card's pictures (`.plugin-card-image img`, `.plugin-card-thumb`) have no reserved height and load afterwards, so the content grew below the view. The same held for picture attachments and picture-only link previews, only less visibly: a channel of cards is pictures all the way down.
+- **Fix:** `onLoadCapture` on `.messages` (`onContentLoad`): while `stickToBottom` holds, a loaded picture puts the list at the bottom again. The same in `DmView.tsx` (previews in direct messages). Whoever scrolled up is left alone, as before.
+- **Not done:** reserving the pictures' height (the server does not send a picture's dimensions with a card), and remembering a scroll position per channel (a channel always opens at its newest message).
+- **Checked:** typecheck, tests, root build. **Not checked:** the running client in a channel of the game news plugin.
