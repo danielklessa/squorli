@@ -1,6 +1,6 @@
 # Multi-stage: builds protocol, web client and server. Image: docker build --target app -t squorli/app:local .
 # (compose.yml sets "target" itself.) The directory service has its own repo and image (squorli-directory).
-FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS build
+FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS build
 WORKDIR /repo
 COPY pnpm-workspace.yaml package.json pnpm-lock.yaml* ./
 # Node.js 26 ships no corepack: pnpm in the version package.json names (`packageManager`) comes from npm.
@@ -20,7 +20,7 @@ RUN pnpm --filter @squorli/web build && pnpm --filter @squorli/server build \
  && pnpm --filter @squorli/server --prod deploy --legacy /out
 
 # ---- Chat server (API, WebSocket, web client)
-FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS app
+FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS app
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=build /out/dist ./dist
