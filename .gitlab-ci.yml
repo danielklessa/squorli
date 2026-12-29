@@ -6,6 +6,12 @@
 #        Use it on the servers via APP_IMAGE in .env, see deploy/compose.yml.
 # Modelled on ../squorli-directory/.gitlab-ci.yml; keep both in step.
 
+# Only the runner with the tag "docker" (Linux, Docker executor) can run these jobs. The instance also has a Windows runner with a
+# PowerShell shell, which takes untagged jobs too and fails them at once (seen from 23 December 2026 on).
+default:
+  tags:
+    - docker
+
 stages:
   - test
   - build
