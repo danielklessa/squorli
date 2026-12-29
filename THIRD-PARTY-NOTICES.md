@@ -32,10 +32,10 @@ files, in `node_modules` of the container image.
 | emojibase-data (Emoji names, keywords and shortcodes (picker, :shortcode:)) | 17.0.0 | MIT | https://github.com/milesj/emojibase |
 | events | 3.3.0 | MIT | https://github.com/Gozala/events |
 | fs-extra (desktop app only) | 10.1.0 | MIT | https://github.com/jprichardson/node-fs-extra |
-| graceful-fs (desktop app only) | 4.2.11 | ISC | https://github.com/isaacs/node-graceful-fs |
+| graceful-fs (desktop app only) | 4.2.12 | BlueOak-1.0.0 | https://github.com/isaacs/node-graceful-fs |
 | hash-wasm | 4.13.0 | MIT | https://github.com/Daninet/hash-wasm#readme |
-| jose | 6.2.14 | MIT | https://github.com/panva/jose |
-| js-yaml (desktop app only) | 4.3.2 | MIT | https://github.com/nodeca/js-yaml |
+| jose | 6.3.1 | MIT | https://github.com/panva/jose |
+| js-yaml (desktop app only) | 4.3.3 | MIT | https://github.com/nodeca/js-yaml |
 | jsonfile (desktop app only) | 6.2.1 | MIT | https://github.com/jprichardson/node-jsonfile |
 | lazy-val (desktop app only) | 1.0.5 | MIT | https://github.com/develar/lazy-val |
 | livekit-client | 2.26.3 | Apache-2.0 | https://github.com/livekit/client-sdk-js |
@@ -50,9 +50,9 @@ files, in `node_modules` of the container image.
 | react | 19.3.1 | MIT | https://react.dev/ |
 | react-dom | 19.3.1 | MIT | https://react.dev/ |
 | rxjs | 7.8.2 | Apache-2.0 | https://rxjs.dev |
-| sax (desktop app only) | 1.6.1 | BlueOak-1.0.0 | https://github.com/isaacs/sax-js |
+| sax (desktop app only) | 1.8.1 | BlueOak-1.0.0 | https://github.com/isaacs/sax-js |
 | scheduler | 0.28.0 | MIT | https://react.dev/ |
-| sdp | 3.2.2 | MIT | https://github.com/fippo/sdp |
+| sdp | 3.2.3 | MIT | https://github.com/fippo/sdp |
 | sdp-transform | 2.15.0 | MIT | https://github.com/clux/sdp-transform |
 | semver (desktop app only) | 7.7.4 | ISC | https://github.com/npm/node-semver |
 | tiny-typed-emitter (desktop app only) | 2.1.0 | MIT | https://github.com/binier/tiny-typed-emitter |
@@ -1212,24 +1212,64 @@ OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHE
 
 ## License text 15
 
-Applies to: graceful-fs 4.2.11
+Applies to: graceful-fs 4.2.12, sax 1.8.1
 
 ```text
-The ISC License
+# Blue Oak Model License
 
-Copyright (c) 2011-2022 Isaac Z. Schlueter, Ben Noordhuis, and Contributors
+Version 1.0.0
 
-Permission to use, copy, modify, and/or distribute this software for any
-purpose with or without fee is hereby granted, provided that the above
-copyright notice and this permission notice appear in all copies.
+## Purpose
 
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
-WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
-MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
-ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
-WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
-ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
-IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+This license gives everyone as much permission to work with
+this software as possible, while protecting contributors
+from liability.
+
+## Acceptance
+
+In order to receive this license, you must agree to its
+rules.  The rules of this license are both obligations
+under that agreement and conditions to your license.
+You must not do anything with this software that triggers
+a rule that you cannot or will not follow.
+
+## Copyright
+
+Each contributor licenses you to do everything with this
+software that would otherwise infringe that contributor's
+copyright in it.
+
+## Notices
+
+You must ensure that everyone who gets a copy of
+any part of this software from you, with or without
+changes, also gets the text of this license or a link to
+<https://blueoakcouncil.org/license/1.0.0>.
+
+## Excuse
+
+If anyone notifies you in writing that you have not
+complied with [Notices](#notices), you can keep your
+license by taking all practical steps to comply within 30
+days after the notice.  If you do not do so, your license
+ends immediately.
+
+## Patent
+
+Each contributor licenses you to do everything with this
+software that would otherwise infringe any patent claims
+they can license or become able to license.
+
+## Reliability
+
+No contributor can revoke this license.
+
+## No Liability
+
+***As far as the law allows, this software comes as is,
+without any warranty or condition, and no contributor
+will be liable to anyone for any damages related to this
+software or this license, under any kind of legal claim.***
 ```
 
 ## License text 16
@@ -1279,7 +1319,7 @@ Special thank you to the authors of original C algorithms:
 
 ## License text 17
 
-Applies to: jose 6.2.14
+Applies to: jose 6.3.1
 
 ```text
 The MIT License (MIT)
@@ -1307,7 +1347,7 @@ SOFTWARE.
 
 ## License text 18
 
-Applies to: js-yaml 4.3.2
+Applies to: js-yaml 4.3.3
 
 ```text
 (The MIT License)
@@ -1884,69 +1924,7 @@ Apache License
 
 ## License text 28
 
-Applies to: sax 1.6.1
-
-```text
-# Blue Oak Model License
-
-Version 1.0.0
-
-## Purpose
-
-This license gives everyone as much permission to work with
-this software as possible, while protecting contributors
-from liability.
-
-## Acceptance
-
-In order to receive this license, you must agree to its
-rules.  The rules of this license are both obligations
-under that agreement and conditions to your license.
-You must not do anything with this software that triggers
-a rule that you cannot or will not follow.
-
-## Copyright
-
-Each contributor licenses you to do everything with this
-software that would otherwise infringe that contributor's
-copyright in it.
-
-## Notices
-
-You must ensure that everyone who gets a copy of
-any part of this software from you, with or without
-changes, also gets the text of this license or a link to
-<https://blueoakcouncil.org/license/1.0.0>.
-
-## Excuse
-
-If anyone notifies you in writing that you have not
-complied with [Notices](#notices), you can keep your
-license by taking all practical steps to comply within 30
-days after the notice.  If you do not do so, your license
-ends immediately.
-
-## Patent
-
-Each contributor licenses you to do everything with this
-software that would otherwise infringe any patent claims
-they can license or become able to license.
-
-## Reliability
-
-No contributor can revoke this license.
-
-## No Liability
-
-***As far as the law allows, this software comes as is,
-without any warranty or condition, and no contributor
-will be liable to anyone for any damages related to this
-software or this license, under any kind of legal claim.***
-```
-
-## License text 29
-
-Applies to: sdp 3.2.2
+Applies to: sdp 3.2.3
 
 ```text
 Copyright (c) 2017 Philipp Hancke
@@ -1970,7 +1948,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## License text 30
+## License text 29
 
 Applies to: sdp-transform 2.15.0
 
@@ -1999,7 +1977,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-## License text 31
+## License text 30
 
 Applies to: semver 7.7.4
 
@@ -2021,7 +1999,7 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
 IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-## License text 32
+## License text 31
 
 Applies to: tiny-typed-emitter 2.1.0
 
@@ -2049,7 +2027,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## License text 33
+## License text 32
 
 Applies to: tslib 2.9.1, tslib 2.8.1
 
@@ -2068,7 +2046,7 @@ OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.
 ```
 
-## License text 34
+## License text 33
 
 Applies to: typed-emitter 2.1.0
 
@@ -2096,7 +2074,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-## License text 35
+## License text 34
 
 Applies to: universalify 2.0.1
 
@@ -2123,7 +2101,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-## License text 36
+## License text 35
 
 Applies to: webrtc-adapter 9.0.6
 
@@ -2160,7 +2138,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-## License text 37
+## License text 36
 
 Applies to: zod 4.6.7
 
@@ -2188,7 +2166,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## License text 38
+## License text 37
 
 Applies to: Noto Color Emoji v47
 
