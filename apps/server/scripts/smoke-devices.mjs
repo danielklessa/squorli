@@ -25,7 +25,7 @@ let checks = 0;
 const check = (label, ok, detail = "") => { checks++; console.log(`${ok ? "ok  " : "FAIL"} ${label}${detail ? " " + detail : ""}`); if (!ok) failures++; };
 const signWith = async (key, message) => hex(await ed.signAsync(utf8(message), key.priv));
 const valid = (publicKey, signature, message) => ed.verifyAsync(Buffer.from(signature, "hex"), utf8(message), Buffer.from(publicKey, "hex")).catch(() => false);
-async function newKey() { const priv = ed.utils.randomPrivateKey(); return { priv, publicKey: hex(await ed.getPublicKeyAsync(priv)) }; }
+async function newKey() { const priv = ed.utils.randomSecretKey(); return { priv, publicKey: hex(await ed.getPublicKeyAsync(priv)) }; }
 /** What the device signs next to the account's key (packages/protocol, directory.ts `deviceProofMessage`). */
 const proofMessage = (accountKey, message) => `squorli-device\n${accountKey}\n${message}`;
 

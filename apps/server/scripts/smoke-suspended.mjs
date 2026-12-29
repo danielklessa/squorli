@@ -77,7 +77,7 @@ if (health.directoryUrl !== DIRECTORY) { console.error(`Der Server unter ${BASE}
 const DOMAIN = health.domain ?? "localhost";
 
 async function newAccount(handle) {
-  const priv = ed.utils.randomPrivateKey();
+  const priv = ed.utils.randomSecretKey();
   const key = { priv, publicKey: hex(await ed.getPublicKeyAsync(priv)) };
   accounts.set(key.publicKey, { handle, suspendedUntil: null });
   return key;
