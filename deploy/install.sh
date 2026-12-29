@@ -23,7 +23,7 @@ DEFAULT_IMAGE="ghcr.io/danielklessa/squorli-server:stable"
 # The published images are signed (security audit S9, deploy/AGENTS.md "Signed images"): cosign, keyless, the certificate
 # names the release workflow of the repository at a tag v<version>. The check runs cosign in its own container, pinned by
 # digest; the same three values go into the helper. Renovate keeps the digest current (squorli-renovate).
-COSIGN_IMAGE="ghcr.io/sigstore/cosign/cosign:v3.1.6@sha256:7d08ec40d6f6fd9ced81a498c367ee6d4dd90d73218f58a791f78661bdbef769"
+COSIGN_IMAGE="ghcr.io/sigstore/cosign/cosign:v3.1.7@sha256:14c59b6bf8c81a92558aef3628978860e0ca4997797cff8d1bb363d61266134d"
 SIGNER_IDENTITY='^https://github\.com/danielklessa/squorli/\.github/workflows/server-release\.yml@refs/tags/v[0-9]+\.[0-9]+\.[0-9]+$'
 SIGNER_ISSUER="https://token.actions.githubusercontent.com"
 DEFAULT_DIRECTORY="https://directory.squorli.com"
