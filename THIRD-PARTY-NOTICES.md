@@ -12,18 +12,18 @@ files, in `node_modules` of the container image.
 | Package | Version | License | Source |
 |---|---|---|---|
 | @bufbuild/protobuf | 1.10.1 | (Apache-2.0 AND BSD-3-Clause) | https://github.com/bufbuild/protobuf-es |
-| @capacitor/android (mobile app only) | 8.6.3 | MIT | https://capacitorjs.com |
-| @capacitor/app | 8.1.2 | MIT | https://github.com/ionic-team/capacitor-plugins |
-| @capacitor/core | 8.6.3 | MIT | https://capacitorjs.com |
-| @capacitor/ios (mobile app only) | 8.6.3 | MIT | https://capacitorjs.com |
-| @capacitor/keyboard (mobile app only) | 8.0.6 | MIT | https://github.com/ionic-team/capacitor-keyboard |
+| @capacitor/android (mobile app only) | 8.7.2 | MIT | https://capacitorjs.com |
+| @capacitor/app | 8.1.3 | MIT | https://github.com/ionic-team/capacitor-plugins |
+| @capacitor/core | 8.7.2 | MIT | https://capacitorjs.com |
+| @capacitor/ios (mobile app only) | 8.7.2 | MIT | https://capacitorjs.com |
+| @capacitor/keyboard (mobile app only) | 8.0.7 | MIT | https://github.com/ionic-team/capacitor-keyboard |
 | @livekit/mutex | 1.1.1 | Apache-2.0 | https://github.com/livekit/ts-mutex |
-| @livekit/protocol | 1.53.0 | Apache-2.0 | https://github.com/livekit/protocol |
-| @livekit/track-processors | 0.8.3 | Apache-2.0 | https://github.com/livekit/track-processors-js |
+| @livekit/protocol | 1.56.0 | Apache-2.0 | https://github.com/livekit/protocol |
+| @livekit/track-processors | 0.9.1 | Apache-2.0 | https://github.com/livekit/track-processors-js |
 | @mediapipe/tasks-vision | 0.10.14 | Apache-2.0 | http://mediapipe.dev |
-| @noble/curves | 2.4.0 | MIT | https://paulmillr.com/noble/ |
-| @noble/ed25519 | 3.2.0 | MIT | https://paulmillr.com/noble/ |
-| @noble/hashes | 2.4.0 | MIT | https://paulmillr.com/noble/ |
+| @noble/curves | 2.5.2 | MIT | https://paulmillr.com/noble/ |
+| @noble/ed25519 | 3.3.0 | MIT | https://paulmillr.com/noble/ |
+| @noble/hashes | 2.5.1 | MIT | https://paulmillr.com/noble/ |
 | @types/sdp-transform | 2.15.0 | MIT | https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/sdp-transform |
 | argparse (desktop app only) | 2.0.1 | Python-2.0 | https://github.com/nodeca/argparse |
 | builder-util-runtime (desktop app only) | 9.7.0 | MIT | https://github.com/electron-userland/electron-builder |
@@ -38,11 +38,11 @@ files, in `node_modules` of the container image.
 | js-yaml (desktop app only) | 4.3.2 | MIT | https://github.com/nodeca/js-yaml |
 | jsonfile (desktop app only) | 6.2.1 | MIT | https://github.com/jprichardson/node-jsonfile |
 | lazy-val (desktop app only) | 1.0.5 | MIT | https://github.com/develar/lazy-val |
-| livekit-client | 2.25.0 | Apache-2.0 | https://github.com/livekit/client-sdk-js |
+| livekit-client | 2.26.3 | Apache-2.0 | https://github.com/livekit/client-sdk-js |
 | lodash.escaperegexp (desktop app only) | 4.1.2 | MIT | https://lodash.com/ |
 | lodash.isequal (desktop app only) | 4.5.0 | MIT | https://lodash.com/ |
 | loglevel | 1.9.2 | MIT | https://github.com/pimterry/loglevel |
-| lucide-static (Icon font, only the icons in use) | 1.80.0 | ISC | https://lucide.dev |
+| lucide-static (Icon font, only the icons in use) | 1.96.0 | ISC | https://lucide.dev |
 | machina | 7.0.1 | MIT | https://machina-js.org/ |
 | MediaPipe Selfie Segmenter (model) (Camera background blur, delivered by this server) | float16, 2023-05-07 | Apache-2.0 | https://ai.google.dev/edge/mediapipe/solutions/vision/image_segmenter |
 | ms (desktop app only) | 2.1.3 | MIT | https://github.com/vercel/ms |
@@ -287,7 +287,7 @@ Apache License
 
 ## License text 2
 
-Applies to: @capacitor/android 8.6.3, @capacitor/core 8.6.3, @capacitor/ios 8.6.3
+Applies to: @capacitor/android 8.7.2, @capacitor/core 8.7.2, @capacitor/ios 8.7.2
 
 ```text
 MIT License
@@ -315,7 +315,7 @@ SOFTWARE.
 
 ## License text 3
 
-Applies to: @capacitor/app 8.1.2, @capacitor/keyboard 8.0.6
+Applies to: @capacitor/app 8.1.3, @capacitor/keyboard 8.0.7
 
 ```text
 Copyright 2020-present Ionic
@@ -345,7 +345,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## License text 4
 
-Applies to: @livekit/mutex 1.1.1, @livekit/track-processors 0.8.3, livekit-client 2.25.0
+Applies to: @livekit/mutex 1.1.1, @livekit/track-processors 0.9.1, livekit-client 2.26.3
 
 ```text
 Apache License
@@ -526,7 +526,7 @@ Apache License
 
 ## License text 5
 
-Applies to: @livekit/protocol 1.53.0
+Applies to: @livekit/protocol 1.56.0
 
 ```text
 Apache License
@@ -734,7 +734,7 @@ Apache License
 
 ## License text 6
 
-Applies to: @noble/curves 2.4.0, @noble/hashes 2.4.0
+Applies to: @noble/curves 2.5.2, @noble/hashes 2.5.1
 
 ```text
 The MIT License (MIT)
@@ -762,7 +762,7 @@ THE SOFTWARE.
 
 ## License text 7
 
-Applies to: @noble/ed25519 3.2.0
+Applies to: @noble/ed25519 3.3.0
 
 ```text
 The MIT License (MIT)
@@ -1494,7 +1494,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 ## License text 23
 
-Applies to: lucide-static 1.80.0
+Applies to: lucide-static 1.96.0
 
 ```text
 ISC License
