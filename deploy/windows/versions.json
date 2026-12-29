@@ -20,9 +20,9 @@
   },
   "livekit": {
     "name": "LiveKit Server",
-    "version": "1.13.11",
-    "url": "https://github.com/livekit/livekit/releases/download/v1.13.11/livekit_1.13.11_windows_amd64.zip",
-    "sha256": "5d071ea43339f0140d24a66f0b2ff8a7bf6c4d0dceb19b30abca835670213667",
+    "version": "1.14.1",
+    "url": "https://github.com/livekit/livekit/releases/download/v1.14.1/livekit_1.14.1_windows_amd64.zip",
+    "sha256": "e97e314cde8907ed0a99aebca43f569f9e1ddb0a04e995c37bd04c4acf202734",
     "license": "Apache-2.0",
     "source": "https://github.com/livekit/livekit",
     "includes": "Go modules compiled into the program, each under its own license"
