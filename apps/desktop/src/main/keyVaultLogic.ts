@@ -1,6 +1,7 @@
 import { createPrivateKey, createPublicKey, randomBytes, sign as nodeSign } from "node:crypto";
 import { BACKUP_MIN_PASSWORD, DirectoryAction, createBackup, deriveDmKeyBits, deriveSettingsKeyBits } from "@squorli/protocol";
 import { KEYED_SECRETS, type BridgeBackup } from "@squorli/web/platform/bridge";
+import { inTurn } from "./secretsStore";
 
 /**
  * The key vault (4 October 2026, security audit C1, measure 3.3; docs/features/desktop.md): the seeds of the account keys
@@ -16,7 +17,7 @@ import { KEYED_SECRETS, type BridgeBackup } from "@squorli/web/platform/bridge";
 
 /** The seeds by public key, as stored. */
 export type VaultKeys = Record<string, string>;
-export type VaultStorage = { read(): VaultKeys; write(keys: VaultKeys): boolean };
+export type VaultStorage = { read(): VaultKeys; write(keys: VaultKeys): Promise<boolean> };
 
 const HEX32 = /^[0-9a-f]{64}$/;
 const PKCS8_PREFIX = Buffer.from("302e020100300506032b657004220420", "hex");
@@ -54,6 +55,8 @@ const isPublicKey = (value: unknown): value is string => typeof value === "strin
 
 export class KeyVault {
   private keys: VaultKeys;
+  /** Changes run one after another: each stores all keys, so two at once would lose one of them. */
+  private readonly turn = inTurn();
   constructor(private readonly storage: VaultStorage) {
     const read = storage.read();
     this.keys = Object.fromEntries(Object.entries(read).filter(([k, v]) => HEX32.test(k) && HEX32.test(v)));
@@ -61,34 +64,43 @@ export class KeyVault {
   /** The public keys the vault holds. */
   list(): string[] { return Object.keys(this.keys); }
   has(publicKey: unknown): boolean { return isPublicKey(publicKey) && publicKey in this.keys; }
-  private save(next: VaultKeys): boolean {
-    if (!this.storage.write(next)) return false;
-    this.keys = next;
-    return true;
+  /** Store what `change` makes of the keys as they are by then (null: nothing to change); false when the storage refused. */
+  private save(change: (keys: VaultKeys) => VaultKeys | null): Promise<boolean> {
+    return this.turn(async () => {
+      const next = change(this.keys);
+      if (!next) return true;
+      if (!await this.storage.write(next)) return false;
+      this.keys = next;
+      return true;
+    });
   }
   /** A fresh key; its public half, or null when the storage refused. */
-  generate(): string | null { return this.import(randomBytes(32).toString("hex")); }
+  generate(): Promise<string | null> { return this.import(randomBytes(32).toString("hex")); }
   /** Take a seed in (the page recovered it from a backup); its public half, or null for a seed that is no seed or a storage that refused. */
-  import(seed: unknown): string | null {
+  async import(seed: unknown): Promise<string | null> {
     if (typeof seed !== "string" || !HEX32.test(seed)) return null;
     const publicKey = publicKeyOfSeed(seed);
-    if (this.keys[publicKey] === seed) return publicKey;
-    return this.save({ ...this.keys, [publicKey]: seed }) ? publicKey : null;
+    return await this.save((keys) => (keys[publicKey] === seed ? null : { ...keys, [publicKey]: seed })) ? publicKey : null;
   }
   /** Take a seed in only when it belongs to `publicKey` (an entry of the page named both). */
-  importFor(publicKey: string, seed: string): boolean {
-    return HEX32.test(seed) && publicKeyOfSeed(seed) === publicKey && this.import(seed) === publicKey;
+  async importFor(publicKey: string, seed: string): Promise<boolean> {
+    return HEX32.test(seed) && publicKeyOfSeed(seed) === publicKey && await this.import(seed) === publicKey;
   }
-  forget(publicKey: unknown): void {
-    if (!this.has(publicKey)) return;
-    const { [publicKey as string]: _gone, ...rest } = this.keys;
-    this.save(rest);
+  async forget(publicKey: unknown): Promise<void> {
+    await this.save((keys) => {
+      if (!isPublicKey(publicKey) || !(publicKey in keys)) return null;
+      const { [publicKey]: _gone, ...rest } = keys;
+      return rest;
+    });
   }
   /** Keep only the keys the page's entries name (at a start, before the page runs: a key nothing names is nobody's). */
-  prune(named: Iterable<string>): string[] {
+  async prune(named: Iterable<string>): Promise<string[]> {
     const keep = new Set(named);
-    const gone = this.list().filter((k) => !keep.has(k));
-    if (gone.length) this.save(Object.fromEntries(Object.entries(this.keys).filter(([k]) => keep.has(k))));
+    let gone: string[] = [];
+    await this.save((keys) => {
+      gone = Object.keys(keys).filter((k) => !keep.has(k));
+      return gone.length ? Object.fromEntries(Object.entries(keys).filter(([k]) => keep.has(k))) : null;
+    });
     return gone;
   }
   /** The signature (hex) of a known message format; null for an unknown key or any other message. */
@@ -126,20 +138,20 @@ export class KeyVault {
  * belong to its public key is left as it is (the page keeps what it had); anything but the two keyed entries, or what is
  * not JSON, passes through unchanged.
  */
-export function takeSeeds(vault: KeyVault, entry: string, json: string): string {
+export async function takeSeeds(vault: KeyVault, entry: string, json: string): Promise<string> {
   if (!(KEYED_SECRETS as readonly string[]).includes(entry)) return json;
   let parsed: unknown;
   try { parsed = JSON.parse(json); } catch { return json; }
-  const strip = (o: unknown): boolean => {
+  const strip = async (o: unknown): Promise<boolean> => {
     if (!o || typeof o !== "object") return false;
     const r = o as Record<string, unknown>;
-    if (typeof r.privateKey !== "string" || !isPublicKey(r.publicKey) || !vault.importFor(r.publicKey, r.privateKey)) return false;
+    if (typeof r.privateKey !== "string" || !isPublicKey(r.publicKey) || !await vault.importFor(r.publicKey, r.privateKey)) return false;
     delete r.privateKey;
     return true;
   };
   let changed = false;
-  if (entry === "chat.identity.v1") changed = strip(parsed);
-  else if (parsed && typeof parsed === "object") for (const account of Object.values(parsed as Record<string, unknown>)) changed = strip(account) || changed;
+  if (entry === "chat.identity.v1") changed = await strip(parsed);
+  else if (parsed && typeof parsed === "object") for (const account of Object.values(parsed as Record<string, unknown>)) changed = await strip(account) || changed;
   return changed ? JSON.stringify(parsed) : json;
 }
 

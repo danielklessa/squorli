@@ -1,8 +1,9 @@
 import { ipcMain, safeStorage, type IpcMainEvent } from "electron";
-import { readFileSync, renameSync, writeFileSync } from "node:fs";
+import { copyFileSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { IPC, SECRET_KEYS } from "@squorli/web/platform/bridge";
 import { takeSeeds, type KeyVault } from "./keyVaultLogic";
+import { NO_STORE, inTurn, openStore, type SecretsFile } from "./secretsStore";
 
 /**
  * The client's secrets (the identity key, the server accounts' keys and tokens), encrypted with the operating system's key
@@ -16,71 +17,65 @@ import { takeSeeds, type KeyVault } from "./keyVaultLogic";
  * page gets the entry without it.
  *
  * Synchronous IPC on purpose: the client reads its key synchronously in many places, and a handful of small values at start
- * costs nothing. Without real encryption (Linux without a keyring falls back to "basic_text") `available` is false and the
+ * costs nothing. `safeStorage` itself is only used asynchronously (30 December 2026; Electron 46 drops the synchronous
+ * calls): the entries are decrypted once, before the window opens (secretsStore.ts). Without real encryption (Linux without a keyring falls back to "basic_text") `available` is false and the
  * client stays with localStorage: a plain file would be no better, and moving the key there would hide that.
  */
-type Stored = Record<string, string>;
-
-/** The encrypted file: values in the clear on this side, every entry encrypted on the disk. */
-export type SecretsFile = { readonly available: boolean; read(key: string): string | null; write(key: string, value: string | null): boolean };
-
-export function openSecrets(userData: string): SecretsFile {
+export async function openSecrets(userData: string): Promise<SecretsFile> {
   const file = join(userData, "secrets.json");
-  const backend = process.platform === "linux" ? safeStorage.getSelectedStorageBackend?.() : undefined;
-  const available = safeStorage.isEncryptionAvailable() && backend !== "basic_text";
-
-  const readAll = (): Stored => {
-    try { const v = JSON.parse(readFileSync(file, "utf8")) as unknown; return typeof v === "object" && v !== null ? v as Stored : {}; } catch { return {}; }
-  };
-  const writeAll = (all: Stored) => {
-    // Write the new file next to the old one, then swap: a crash mid-write never leaves half a key.
-    writeFileSync(`${file}.tmp`, JSON.stringify(all), { mode: 0o600 });
-    renameSync(`${file}.tmp`, file);
-  };
-  return {
-    available,
-    read: (key) => {
-      if (!available) return null;
-      const enc = readAll()[key];
-      if (typeof enc !== "string") return null;
-      try { return safeStorage.decryptString(Buffer.from(enc, "base64")); } catch { return null; } // another user's or machine's file
+  // `isAsyncEncryptionAvailable` says true on a Linux without a keyring too; the backend's name tells.
+  if (process.platform === "linux" && safeStorage.getSelectedStorageBackend() === "basic_text") return NO_STORE;
+  if (!await safeStorage.isAsyncEncryptionAvailable().catch(() => false)) return NO_STORE;
+  return openStore({
+    read: () => {
+      try { return readFileSync(file, "utf8"); } catch (err) { if ((err as NodeJS.ErrnoException).code === "ENOENT") return null; throw err; }
     },
-    write: (key, value) => {
-      if (!available || (value !== null && value.length > 1_000_000)) return false;
-      try {
-        const all = readAll();
-        if (value === null) delete all[key];
-        else all[key] = safeStorage.encryptString(value).toString("base64");
-        writeAll(all);
-        return true;
-      } catch (err) { console.warn(`secrets: ${key} not written:`, err instanceof Error ? err.message : err); return false; } // the client keeps its copy
+    write: (text) => {
+      // Write the new file next to the old one, then swap: a crash mid-write never leaves half a key.
+      writeFileSync(`${file}.tmp`, text, { mode: 0o600 });
+      renameSync(`${file}.tmp`, file);
     },
-  };
+    keepCopy: () => copyFileSync(file, `${file}.unreadable-${Date.now()}`),
+  }, {
+    encrypt: (text) => safeStorage.encryptStringAsync(text),
+    decrypt: (data) => safeStorage.decryptStringAsync(data),
+    // Linux: "v10" is Chromium's fixed key, taken when the keyring named above did not answer; everywhere else it is the system's.
+    protects: (encrypted) => process.platform !== "linux" || encrypted.subarray(0, 3).toString("latin1") !== "v10",
+  });
 }
 
 export function handleSecrets(secrets: SecretsFile, vault: KeyVault | null, isClientFrame: (event: IpcMainEvent) => boolean): void {
   const allowed = new Set<string>(SECRET_KEYS);
   /** The entry as the page may have it: its seeds in the vault, where there is one. */
-  const withoutSeeds = (key: string, value: string): string => {
+  const withoutSeeds = async (key: string, value: string): Promise<string> => {
     if (!vault) return value;
-    const stripped = takeSeeds(vault, key, value);
-    if (stripped !== value && !secrets.write(key, stripped)) console.warn(`secrets: ${key} not rewritten without its seeds`);
+    const stripped = await takeSeeds(vault, key, value);
+    if (stripped !== value && !await secrets.write(key, stripped)) console.warn(`secrets: ${key} not rewritten without its seeds`);
     return stripped;
   };
 
   // Every handler answers exactly once: Electron sends `returnValue` at its first assignment (a later one is lost), and a
-  // sendSync without an answer would hang the page. So each computes its answer first.
-  const get = (event: IpcMainEvent, key: unknown): string | null => {
-    if (!secrets.available || !isClientFrame(event) || typeof key !== "string" || !allowed.has(key)) return null;
+  // sendSync without an answer would hang the page. So each computes its answer first, in the order the page asked; the
+  // answer may come later than the handler's return, the page waits for it.
+  const turn = inTurn();
+  const answer = <T>(event: IpcMainEvent, none: T, run: () => Promise<T>) => {
+    void turn(run).catch((err: unknown) => { console.warn("secrets:", err instanceof Error ? err.message : err); return none; }).then((value) => { event.returnValue = value; });
+  };
+  const get = async (key: string): Promise<string | null> => {
     const value = secrets.read(key);
     return value === null ? null : withoutSeeds(key, value);
   };
-  const set = (event: IpcMainEvent, key: unknown, value: unknown): boolean => {
-    if (!secrets.available || !isClientFrame(event) || typeof key !== "string" || !allowed.has(key)) return false;
-    if (value !== null && typeof value !== "string") return false;
-    return secrets.write(key, value === null || !vault ? value : takeSeeds(vault, key, value));
-  };
+  const set = async (key: string, value: string | null): Promise<boolean> =>
+    secrets.write(key, value === null || !vault ? value : await takeSeeds(vault, key, value));
+  // Who asks is checked at once, before anything waits.
+  const mayAsk = (event: IpcMainEvent, key: unknown): key is string => secrets.available && isClientFrame(event) && typeof key === "string" && allowed.has(key);
   ipcMain.on(IPC.secretsAvailable, (event) => { event.returnValue = secrets.available && isClientFrame(event); });
-  ipcMain.on(IPC.secretsGet, (event, key: unknown) => { event.returnValue = get(event, key); });
-  ipcMain.on(IPC.secretsSet, (event, key: unknown, value: unknown) => { event.returnValue = set(event, key, value); });
+  ipcMain.on(IPC.secretsGet, (event, key: unknown) => {
+    if (!mayAsk(event, key)) event.returnValue = null;
+    else answer(event, null, () => get(key));
+  });
+  ipcMain.on(IPC.secretsSet, (event, key: unknown, value: unknown) => {
+    if (!mayAsk(event, key) || (value !== null && typeof value !== "string")) event.returnValue = false;
+    else answer(event, false, () => set(key, value));
+  });
 }

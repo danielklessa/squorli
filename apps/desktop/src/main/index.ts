@@ -319,7 +319,7 @@ else {
     mainWindow.focus();
   });
   lockDownContents(origins);
-  void app.whenReady().then(() => {
+  void app.whenReady().then(async () => {
     registerAppId();
     // Windows knows the locale only from here on; the client says its own language once it runs (`IPC.language`).
     language = languageOfLocale(app.getLocale());
@@ -329,9 +329,9 @@ else {
     serveApp(rendererRoot);
     // The client's keys, encrypted by the system (secrets.ts), and the vault that holds the account keys' seeds for the
     // page (keyVault.ts); before the window: its preload asks at once. The seeds of an app from before move at this start.
-    const secrets = openSecrets(app.getPath("userData"));
+    const secrets = await openSecrets(app.getPath("userData"));
     const vault = openKeyVault(secrets);
-    if (vault) migrateKeys(secrets, vault);
+    if (vault) await migrateKeys(secrets, vault);
     handleSecrets(secrets, vault, isClientFrame);
     handleKeyVault(vault, isClientFrame);
     // The embedded players' sound on the output device chosen for the web radio (the client names it by its label).
