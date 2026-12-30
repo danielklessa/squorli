@@ -39,7 +39,7 @@ So Apple's guideline 1.2 (report, block, act on reports) has its building blocks
 
 ## 2. Which way (decided 25 September 2026: Capacitor)
 
-**Capacitor 8** (the current major on 17 October 2026; minimum iOS 15, Android 7 / API 24, Xcode 26, Android Studio 2025.2.1) as shell around `apps/web/dist` in a new `apps/mobile`. A UI change reaches browser, desktop and phone at once.
+**Capacitor 9** (since 30 December 2026, begun with 8; minimum iOS 16, Android 8 / API 26, Android Studio 2026.1.4) as shell around `apps/web/dist` in a new `apps/mobile`. A UI change reaches browser, desktop and phone at once.
 
 The one technical unknown is **voice in the background**, above all on iOS (6.2). If WKWebView cannot carry it, voice on iOS moves into a native plugin on LiveKit's Swift SDK while the UI stays in the web view (the hybrid of 25 September). That hybrid is much more work than it sounds, because the voice core is web audio (`voiceClient.ts`, `micBoost.ts`, `levelMatch.ts`, the speech gate, per-person volume, the radio) and a native room's video tracks cannot be drawn in the web view. Section 9, decision N2, sets the scope of a first iOS version for that case.
 
@@ -83,7 +83,9 @@ Times are rough guesses by Claude, not measured; they assume Claude writes most 
 
 ### Stage 1: the shell, for both platforms at once (about 1 to 2 weeks)
 
-`apps/mobile` with Capacitor 8, iOS and Android projects in the repository, `apps/web/dist` copied in at build time.
+`apps/mobile` with Capacitor 9, iOS and Android projects in the repository, `apps/web/dist` copied in at build time.
+
+**Open since Capacitor 9 (30 December 2026):** (1) targetSdkVersion 37: ask for `ACCESS_LOCAL_NETWORK` before connecting to a server in the local network, then raise it from 36 (Google Play will demand it one day); (2) the first Xcode build of the SwiftUI entry point (`App.swift`, `CapacitorView.swift`) the migration wrote.
 
 - The `Platform` implementation for the app (`platform/native.ts`): `mobile: true`, desktop-only functions reported as unavailable, as in the browser.
 - Fixed origin (iOS `capacitor://localhost`, Android `https://localhost` by default, or a custom host); check that the directory accepts it (CORS, the sign-in's sign domain). The origin is final once a public version exists.

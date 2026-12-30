@@ -9,7 +9,7 @@
  * package this has to run again, the test `native.test.mjs` says so).
  */
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -39,8 +39,20 @@ if (existsSync(pbxproj)) {
   if (after !== before) { writeFileSync(pbxproj, after); console.log(`[mobile] iOS-Version ${version}`); }
 }
 
+// Capacitor 9 rewrites the plugins' Package.swift inside node_modules, and pnpm links those files to its store, which every
+// project on this computer shares: give each its own copy first, so the store stays as it was downloaded.
+const scope = join(app, "node_modules", "@capacitor");
+for (const name of readdirSync(scope)) {
+  const manifest = join(scope, name, "Package.swift");
+  if (!existsSync(manifest)) continue;
+  const content = readFileSync(manifest);
+  rmSync(manifest);
+  writeFileSync(manifest, content);
+}
+
 const require = createRequire(join(app, "package.json"));
 const cliDir = dirname(require.resolve("@capacitor/cli/package.json"));
 const cli = join(cliDir, JSON.parse(readFileSync(join(cliDir, "package.json"), "utf8")).bin.cap);
-const run = spawnSync(process.execPath, [cli, "sync", ...process.argv.slice(2)], { cwd: app, stdio: "inherit" });
+const preload = process.platform === "win32" ? ["--require", join(app, "scripts", "junction.cjs")] : [];
+const run = spawnSync(process.execPath, [...preload, cli, "sync", ...process.argv.slice(2)], { cwd: app, stdio: "inherit" });
 process.exit(run.status ?? 1);

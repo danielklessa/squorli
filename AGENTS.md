@@ -96,7 +96,7 @@ Top level only; the files of each area are listed in its `AGENTS.md` (section 0)
 apps/server/           App server: Fastify 5, Drizzle ORM + postgres-js, LiveKit server SDK. Serves the built web client. -> apps/server/AGENTS.md
 apps/web/              Web client: Vite 5 + React 18 + livekit-client. Its build is also what the desktop app shows. -> apps/web/AGENTS.md
 apps/desktop/          Desktop app (M4): Electron shell that serves apps/web/dist from app://squorli; no renderer code of its own. Windows, macOS, Linux. -> apps/desktop/AGENTS.md
-apps/mobile/           Mobile app: Capacitor 8 shell (android/, ios/) around a copy of apps/web/dist; no renderer code of its own. -> apps/mobile/AGENTS.md
+apps/mobile/           Mobile app: Capacitor 9 shell (android/, ios/) around a copy of apps/web/dist; no renderer code of its own. -> apps/mobile/AGENTS.md
 packages/link-preview/ @squorli/link-preview: looking a link up on behalf of a user (SSRF rules, guarded fetch, page head parser). Used by the server, the desktop app and, as a copy, the directory. -> packages/link-preview/AGENTS.md
 packages/protocol/     @squorli/protocol: zod schemas for REST and WebSocket, PROTOCOL_VERSION. Single source of truth for the client/server contract. -> packages/protocol/AGENTS.md
 packages/plugin-api/   For authors of plugins (docs/features/plugins.md): index.d.ts = the interface a plugin sees (`squorli`, the events), check.ts + tsconfig.json = held against the server by the server's typecheck, reference.json = the list the website's guide is checked against (written by the server's tests with UPDATE_PLUGIN_REFERENCE=1). No package.json on purpose: not a workspace package, nothing imports it.

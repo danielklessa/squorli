@@ -81,6 +81,7 @@ All seven decisions made by the user on 25 September 2026 (as proposed): `docs/P
 ### 3.3 Clients
 
 
+- **`safeStorage` of the desktop app:** Electron 45 reports `isEncryptionAvailable` and `encryptString` as deprecated in favour of asynchronous variants (seen 30 December 2026). Move the key vault over before an Electron version removes them; what is stored already must stay readable.
 - **macOS desktop app, signing** (user: medium): the app is built since 21 October 2026 (two DMGs, Apple Silicon and Intel, on the macos-latest runner; `docs/features/desktop.md` "macOS build"), but only ad-hoc signed and not notarized, because there is no Apple Developer account (the user's decision, 21 October 2026): Gatekeeper refuses the first start until the user allows it, and the app cannot update itself (it shows the notice and links to the download page). Open, once an Apple Developer account exists: the Developer ID certificate and the notarization in the release workflow (`CSC_LINK`, `CSC_KEY_PASSWORD`, `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD`, `APPLE_TEAM_ID` in the `signing` environment; `hardenedRuntime` with entitlements; `notarize`), the zip target for Squirrel.Mac, `updateMode` "self" on darwin, start with the system (login items are unreliable for an unsigned app). System audio in a share is a documented limitation there, not a requirement (the user, 3 October 2026); the matrix in `docs/features/voice-video.md` says so.
 
 ### 3.4 A screen share that adapts by itself (user: medium)

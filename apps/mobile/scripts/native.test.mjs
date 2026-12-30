@@ -22,8 +22,16 @@ describe("native projects", () => {
 
   it("name only folders that exist and the installed Capacitor (iOS)", () => {
     const swift = read("ios/App/CapApp-SPM/Package.swift");
-    for (const [, dir] of swift.matchAll(/path: "([^"]+)"/g)) expect(existsSync(resolve(app, "ios/App/CapApp-SPM", dir)), `${dir}: ${ran}`).toBe(true);
-    expect(/capacitor-swift-pm\.git", exact: "([^"]+)"/.exec(swift)?.[1], ran).toBe(pkg.dependencies["@capacitor/ios"]);
+    // The link to the installed @capacitor/ios is made by sync and ignored by git; the plugins' folders carry the version.
+    const own = "symlinks/capacitor-ios";
+    const dirs = [...swift.matchAll(/path: "([^"]+)"/g)].map((m) => m[1]);
+    expect(dirs, ran).toContain(own);
+    const plugins = dirs.filter((dir) => dir !== own);
+    expect(plugins.length).toBeGreaterThan(0);
+    for (const dir of plugins) {
+      expect(existsSync(resolve(app, "ios/App/CapApp-SPM", dir)), `${dir}: ${ran}`).toBe(true);
+      expect(dir, ran).toContain(`@capacitor+core@${pkg.dependencies["@capacitor/core"]}`);
+    }
   });
 
   it("use one Capacitor version, in the shell and in the web client", () => {

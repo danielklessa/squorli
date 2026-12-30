@@ -12,11 +12,11 @@ files, in `node_modules` of the container image.
 | Package | Version | License | Source |
 |---|---|---|---|
 | @bufbuild/protobuf | 1.10.1 | (Apache-2.0 AND BSD-3-Clause) | https://github.com/bufbuild/protobuf-es |
-| @capacitor/android (mobile app only) | 8.7.2 | MIT | https://capacitorjs.com |
-| @capacitor/app | 8.1.3 | MIT | https://github.com/ionic-team/capacitor-plugins |
-| @capacitor/core | 8.7.2 | MIT | https://capacitorjs.com |
-| @capacitor/ios (mobile app only) | 8.7.2 | MIT | https://capacitorjs.com |
-| @capacitor/keyboard (mobile app only) | 8.0.7 | MIT | https://github.com/ionic-team/capacitor-keyboard |
+| @capacitor/android (mobile app only) | 9.2.1 | MIT | https://capacitorjs.com |
+| @capacitor/app | 9.0.3 | MIT | https://github.com/ionic-team/capacitor-plugins |
+| @capacitor/core | 9.2.1 | MIT | https://capacitorjs.com |
+| @capacitor/ios (mobile app only) | 9.2.1 | MIT | https://capacitorjs.com |
+| @capacitor/keyboard (mobile app only) | 9.0.0 | MIT | https://github.com/ionic-team/capacitor-keyboard |
 | @livekit/mutex | 1.1.1 | Apache-2.0 | https://github.com/livekit/ts-mutex |
 | @livekit/protocol | 1.56.0 | Apache-2.0 | https://github.com/livekit/protocol |
 | @livekit/track-processors | 0.9.1 | Apache-2.0 | https://github.com/livekit/track-processors-js |
@@ -287,7 +287,7 @@ Apache License
 
 ## License text 2
 
-Applies to: @capacitor/android 8.7.2, @capacitor/core 8.7.2, @capacitor/ios 8.7.2
+Applies to: @capacitor/android 9.2.1, @capacitor/core 9.2.1, @capacitor/ios 9.2.1
 
 ```text
 MIT License
@@ -315,7 +315,7 @@ SOFTWARE.
 
 ## License text 3
 
-Applies to: @capacitor/app 8.1.3, @capacitor/keyboard 8.0.7
+Applies to: @capacitor/app 9.0.3, @capacitor/keyboard 9.0.0
 
 ```text
 Copyright 2020-present Ionic
