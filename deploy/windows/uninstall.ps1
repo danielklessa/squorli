@@ -51,6 +51,23 @@ function Invoke-Program([string]$file, [string[]]$arguments) {
   return $code
 }
 
+# The runs of the two tasks (squorli.ps1 ... -Auto) that are still at work. Deleting a task does not end its run, and
+# "squorli nodeip off" may have deleted the task before: a run left alone starts LiveKit again and makes the folder logs anew
+# in a data folder that is already deleted.
+function Get-TaskRuns {
+  $script = Join-Path $InstallDir 'squorli.ps1'
+  return @(Get-CimInstance -ClassName Win32_Process -Filter "Name = 'powershell.exe'" | Where-Object {
+    $_.CommandLine -and $_.CommandLine.IndexOf($script, [StringComparison]::OrdinalIgnoreCase) -ge 0 -and $_.CommandLine -match '\s-Auto(\s|$)' })
+}
+function Stop-TaskRuns {
+  $runs = @(Get-TaskRuns)
+  if ($runs.Count -eq 0) { return }
+  foreach ($run in $runs) { $null = Invoke-Program 'taskkill.exe' @('/PID', "$($run.ProcessId)", '/T', '/F') }
+  for ($i = 0; $i -lt 20 -and @(Get-TaskRuns).Count -gt 0; $i++) { Start-Sleep -Milliseconds 500 }
+  if (@(Get-TaskRuns).Count -gt 0) { Warn (T 'Ein Lauf der Aufgaben arbeitet noch und kann Dateien neu anlegen.' 'A run of the tasks is still at work and may create files again.') }
+  else { Ok (T 'Laufende Prüfung der Aufgaben beendet' 'Running check of the tasks ended') }
+}
+
 if (-not $InstallDir) { $InstallDir = $PSScriptRoot }
 $InstallDir = [IO.Path]::GetFullPath($InstallDir).TrimEnd('\')
 if (-not $DataDir) { $DataDir = Join-Path $env:ProgramData 'Squorli' }
@@ -76,6 +93,19 @@ if (-not $Unattended) {
   if (@('y', 'yes', 'j', 'ja') -notcontains $a) { Write-Host (T 'Abgebrochen.' 'Cancelled.'); exit 0 }
 }
 
+Step (T 'Aufgaben' 'Tasks')
+# The task of the automatic updates (squorli autoupdate on)
+if ((Invoke-Program 'schtasks.exe' @('/Query', '/TN', 'SquorliAutoUpdate')) -eq 0) {
+  if ((Invoke-Program 'schtasks.exe' @('/Delete', '/TN', 'SquorliAutoUpdate', '/F')) -eq 0) { Ok (T 'Aufgabe der automatischen Updates entfernt' 'Task of the automatic updates removed') }
+  else { Warn (T 'Die Aufgabe SquorliAutoUpdate ließ sich nicht entfernen (Aufgabenplanung).' 'The task SquorliAutoUpdate could not be removed (task scheduler).') }
+}
+# The task of the public address for voice and video (squorli nodeip on)
+if ((Invoke-Program 'schtasks.exe' @('/Query', '/TN', 'SquorliNodeIp')) -eq 0) {
+  if ((Invoke-Program 'schtasks.exe' @('/Delete', '/TN', 'SquorliNodeIp', '/F')) -eq 0) { Ok (T 'Aufgabe der öffentlichen Adresse entfernt' 'Task of the public address removed') }
+  else { Warn (T 'Die Aufgabe SquorliNodeIp ließ sich nicht entfernen (Aufgabenplanung).' 'The task SquorliNodeIp could not be removed (task scheduler).') }
+}
+Stop-TaskRuns
+
 Step (T 'Dienste' 'Services')
 foreach ($name in $ServiceNames) {
   $service = Get-Service -Name $name -ErrorAction SilentlyContinue
@@ -91,17 +121,6 @@ foreach ($name in $ServiceNames) {
 Start-Sleep -Seconds 2
 foreach ($name in $ServiceNames) {
   if (Get-Service -Name $name -ErrorAction SilentlyContinue) { Warn (T "$name ist noch zum Löschen vorgemerkt: die Dienste-Verwaltung schließen oder den Rechner neu starten." "$name is still marked for deletion: close the service manager or restart the machine.") }
-}
-
-# The task of the automatic updates (squorli autoupdate on)
-if ((Invoke-Program 'schtasks.exe' @('/Query', '/TN', 'SquorliAutoUpdate')) -eq 0) {
-  if ((Invoke-Program 'schtasks.exe' @('/Delete', '/TN', 'SquorliAutoUpdate', '/F')) -eq 0) { Ok (T 'Aufgabe der automatischen Updates entfernt' 'Task of the automatic updates removed') }
-  else { Warn (T 'Die Aufgabe SquorliAutoUpdate ließ sich nicht entfernen (Aufgabenplanung).' 'The task SquorliAutoUpdate could not be removed (task scheduler).') }
-}
-# The task of the public address for voice and video (squorli nodeip on)
-if ((Invoke-Program 'schtasks.exe' @('/Query', '/TN', 'SquorliNodeIp')) -eq 0) {
-  if ((Invoke-Program 'schtasks.exe' @('/Delete', '/TN', 'SquorliNodeIp', '/F')) -eq 0) { Ok (T 'Aufgabe der öffentlichen Adresse entfernt' 'Task of the public address removed') }
-  else { Warn (T 'Die Aufgabe SquorliNodeIp ließ sich nicht entfernen (Aufgabenplanung).' 'The task SquorliNodeIp could not be removed (task scheduler).') }
 }
 
 Step 'Firewall'

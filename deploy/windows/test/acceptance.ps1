@@ -450,11 +450,15 @@ function Uninstall-Package {
   Step 'uninstall.ps1'
   $path = Join-Path $InstallDir 'uninstall.ps1'
   if (-not (Test-Path -LiteralPath $path)) { $path = Join-Path $script:Unpacked 'uninstall.ps1' }
+  # A run of the address check at work while everything is removed: it must not make the data folder again (30 December 2026)
+  $null = Invoke-Captured 'schtasks.exe' @('/Run', '/TN', 'SquorliNodeIp') -Quiet
+  Start-Sleep -Seconds 1
   $r = Invoke-Script $path @('-Unattended', '-Language', 'en', '-RemoveData', 'yes')
   Check 'the removal ends with code 0' ($r.Code -eq 0) "exit $($r.Code)"
   Start-Sleep -Seconds 2
   Check 'no service Squorli* is left' (@(Get-Services).Count -eq 0)
-  Check 'the program folder and the data folder are gone' (-not (Test-Path -LiteralPath $InstallDir) -and -not (Test-Path -LiteralPath $DataDir))
+  $left = @(@($InstallDir, $DataDir) | Where-Object { Test-Path -LiteralPath $_ } | ForEach-Object { $_; Get-ChildItem -LiteralPath $_ -Recurse -Force -ErrorAction SilentlyContinue | Select-Object -First 10 -ExpandProperty FullName })
+  Check 'the program folder and the data folder are gone' ($left.Count -eq 0) ($left -join ', ')
   Check 'the PATH of the machine holds no entry of Squorli' (@(Get-MachinePath | Where-Object { $_ -like "$InstallDir*" }).Count -eq 0)
   Check 'no firewall rule of the group Squorli is left' (@(Get-NetFirewallRule -Group 'Squorli' -ErrorAction SilentlyContinue).Count -eq 0)
   Check 'no task SquorliAutoUpdate is left' ((Invoke-Captured 'schtasks.exe' @('/Query', '/TN', 'SquorliAutoUpdate') -Quiet).Code -ne 0)
