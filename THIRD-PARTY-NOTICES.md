@@ -29,7 +29,7 @@ files, in `node_modules` of the container image.
 | builder-util-runtime (desktop app only) | 9.7.0 | MIT | https://github.com/electron-userland/electron-builder |
 | debug (desktop app only) | 4.4.3 | MIT | https://github.com/debug-js/debug |
 | electron-updater (desktop app only) | 6.8.11 | MIT | https://github.com/electron-userland/electron-builder |
-| emojibase-data (Emoji names, keywords and shortcodes (picker, :shortcode:)) | 17.0.0 | MIT | https://github.com/milesj/emojibase |
+| emojibase-data (Emoji names, keywords and shortcodes (picker, :shortcode:)) | 18.0.0 | MIT | https://github.com/milesj/emojibase |
 | events | 3.3.0 | MIT | https://github.com/Gozala/events |
 | fs-extra (desktop app only) | 10.1.0 | MIT | https://github.com/jprichardson/node-fs-extra |
 | graceful-fs (desktop app only) | 4.2.12 | BlueOak-1.0.0 | https://github.com/isaacs/node-graceful-fs |
@@ -71,7 +71,7 @@ are in the package's folder `licenses`, one folder per program.
 
 | Program | Version | License | Source | Includes |
 |---|---|---|---|---|
-| Node.js | 26.13.0 | MIT | https://nodejs.org | V8, libuv, OpenSSL, ICU, zlib and others, each under its own license (listed in the license file) |
+| Node.js | 26.15.1 | MIT | https://nodejs.org | V8, libuv, OpenSSL, ICU, zlib and others, each under its own license (listed in the license file) |
 | PostgreSQL | 16.15-4 | PostgreSQL | https://www.postgresql.org | OpenSSL (Apache-2.0), ICU (ICU License), zlib (Zlib), libxml2 and libxslt (MIT), LZ4 (BSD-2-Clause), Zstandard (BSD-3-Clause), gettext libintl, libiconv and winpthreads (LGPL-2.1, as separate DLLs) |
 | LiveKit Server | 1.14.1 | Apache-2.0 | https://github.com/livekit/livekit | Go modules compiled into the program, each under its own license |
 | Caddy | 2.11.4 | Apache-2.0 | https://github.com/caddyserver/caddy | Go modules compiled into the program, each under its own license |
@@ -1133,7 +1133,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## License text 12
 
-Applies to: emojibase-data 17.0.0
+Applies to: emojibase-data 18.0.0
 
 ```text
 MIT License

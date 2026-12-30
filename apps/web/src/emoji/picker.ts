@@ -1,3 +1,4 @@
+import { emojiKey } from "@squorli/protocol";
 import type { EmojiEntry, EmojiGroup } from "./types";
 
 /** Pure logic of the emoji picker (EmojiPicker.tsx): search, skin tone, recently used, inserting at the caret. */
@@ -36,17 +37,17 @@ export function searchEmoji(groups: readonly EmojiGroup[], query: string, limit 
 export function entriesOf(groups: readonly EmojiGroup[], chars: readonly string[]): EmojiEntry[] {
   const byChar = new Map<string, EmojiEntry>();
   for (const group of groups) for (const entry of group.emojis) {
-    byChar.set(entry[0], entry);
-    for (const skin of entry[4] ?? []) byChar.set(skin, [skin, entry[1], entry[2], entry[3]]);
+    byChar.set(emojiKey(entry[0]), entry);
+    for (const skin of entry[4] ?? []) byChar.set(emojiKey(skin), [skin, entry[1], entry[2], entry[3]]);
   }
-  return chars.map((c) => byChar.get(c)).filter((e): e is EmojiEntry => e !== undefined);   // no flatMap: an entry is an array itself
+  return chars.map((c) => byChar.get(emojiKey(c))).filter((e): e is EmojiEntry => e !== undefined);   // no flatMap: an entry is an array itself
 }
 
 export const RECENT_MAX = 24;
 
-/** Newest first, no duplicates. */
+/** Newest first, no duplicates (the forms with and without U+FE0F are one emoji: lists stored before emojibase-data 18 carry it on more of them). */
 export function pushRecent(list: readonly string[], char: string, max = RECENT_MAX): string[] {
-  return [char, ...list.filter((c) => c !== char)].slice(0, max);
+  return [char, ...list.filter((c) => emojiKey(c) !== emojiKey(char))].slice(0, max);
 }
 
 /** Replaces the selection [start, end) by `insert`; `caret` is where typing continues. */

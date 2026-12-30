@@ -85,13 +85,19 @@ function skinsOf(e) {
   return tones.every(Boolean) ? tones : null;
 }
 
+// Emoji newer than the Unicode tables of Node and the browsers are left out: `\p{Emoji_Presentation}` (EMOJI_SOURCE in
+// packages/protocol) does not know them yet, so the message view would show them as text and the server refuse them as a
+// reaction, and the font has no picture for them. Raise this with the first Node (process.versions.unicode) that knows them.
+const MAX_EMOJI_VERSION = 17;
+const tooNew = new Set(json("emojibase-data", "en", "data.json").filter((e) => e.version > MAX_EMOJI_VERSION).map((e) => e.hexcode));
+
 const shortcodes = Object.create(null);
 for (const locale of ["de", "en"]) {
   const list = json("emojibase-data", locale, "compact.json");
   const groups = json("emojibase-data", locale, "messages.json").groups.filter((g) => g.key !== "component");
   const out = groups.map((g) => ({
     key: g.key,
-    emojis: list.filter((e) => e.group === g.order).sort((a, b) => a.order - b.order).map((e) => {
+    emojis: list.filter((e) => e.group === g.order && !tooNew.has(e.hexcode)).sort((a, b) => a.order - b.order).map((e) => {
       const codes = codesOf(e.hexcode);
       if (locale === "en") for (const c of codes) shortcodes[c] ??= e.unicode;
       const skins = skinsOf(e);

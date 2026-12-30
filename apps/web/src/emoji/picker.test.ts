@@ -42,6 +42,10 @@ describe("emoji picker logic", () => {
   it("finds stored emoji again, also with a skin tone, and drops unknown ones", () => {
     expect(entriesOf(DE, ["👋🏽", "kein emoji", "🚀"]).map((e) => e[0])).toEqual(["👋🏽", "🚀"]);
   });
+  it("finds emoji stored with the selector U+FE0F and does not list both forms", () => {
+    expect(entriesOf(DE, ["👍\uFE0F", "❤"]).map((e) => e[0].replace("\uFE0F", ""))).toEqual(["👍", "❤"]);
+    expect(pushRecent(["👍\uFE0F", "🚀"], "👍")).toEqual(["👍", "🚀"]);
+  });
   it("keeps the recent list short, newest first, without duplicates", () => {
     expect(pushRecent(["a", "b", "c"], "b")).toEqual(["b", "a", "c"]);
     expect(pushRecent(["a", "b", "c"], "d", 3)).toEqual(["d", "a", "b"]);

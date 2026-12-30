@@ -23,7 +23,7 @@
   "dependencies": {
     "@fastify/cors": "^11.0.0",
     "@fastify/multipart": "^10.0.0",
-    "@fastify/static": "^10.1.5",
+    "@fastify/static": "^11.0.0",
     "@fastify/websocket": "^11.0.0",
     "@jitl/quickjs-singlefile-mjs-release-sync": "^0.32.0",
     "@noble/ed25519": "^3.0.0",
@@ -40,7 +40,7 @@
     "@types/node": "^26.0.0",
     "@types/ws": "^8.5.12",
     "drizzle-kit": "^0.31.0",
-    "tsup": "^8.3.0",
+    "tsup": "^9.0.0",
     "tsx": "^4.19.0",
     "typescript": "^7.0.0",
     "vitest": "^5.0.0",

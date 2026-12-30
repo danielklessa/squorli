@@ -1,9 +1,9 @@
 {
   "node": {
     "name": "Node.js",
-    "version": "26.13.0",
-    "url": "https://nodejs.org/dist/v26.13.0/node-v26.13.0-win-x64.zip",
-    "sha256": "dcc60d59a0746999f99064a01c020445d54d84228c691cdbf25b49ac3b59150a",
+    "version": "26.15.1",
+    "url": "https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-x64.zip",
+    "sha256": "d2547f11d5f9b9d227c73ae32ce7c47ea9acfdf1fe77421268909c5e0c37de1e",
     "license": "MIT",
     "source": "https://nodejs.org",
     "includes": "V8, libuv, OpenSSL, ICU, zlib and others, each under its own license (listed in the license file)"

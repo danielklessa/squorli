@@ -22,11 +22,11 @@
     "@squorli/protocol": "workspace:*",
     "@squorli/web": "workspace:*",
     "@types/node": "^24.0.0",
-    "electron": "^44.4.2",
+    "electron": "^45.8.2",
     "electron-builder": "^26.15.3",
     "electron-updater": "6.8.11",
     "openpgp": "6.3.3",
-    "tsup": "^8.3.0",
+    "tsup": "^9.0.0",
     "typescript": "^7.0.0",
     "vitest": "^5.0.0"
   }

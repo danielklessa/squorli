@@ -7,7 +7,8 @@ import { BRIDGE_GLOBAL, INFO_ARGUMENT, IPC, type ControlEvent, type CustomProgra
  * both directions; the page never sees `ipcRenderer` or an event object.
  */
 const raw = process.argv.find((a) => a.startsWith(INFO_ARGUMENT))?.slice(INFO_ARGUMENT.length) ?? "";
-const info = JSON.parse(Buffer.from(raw, "base64").toString("utf8")) as DesktopInfo;
+// No `Buffer` here: since Electron 45 a sandboxed preload script has only the web's own APIs.
+const info = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(raw), (c) => c.charCodeAt(0)))) as DesktopInfo;
 
 function subscribe<T>(channel: string, cb: (value: T) => void): () => void {
   const listener = (_event: IpcRendererEvent, value: T) => cb(value);
